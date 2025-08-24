@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: delivery-tracker
+    runtime: docker
+    plan: starter
+    region: oregon
+    buildCommand: docker build -t delivery-tracker .
+    startCommand: docker run -p $PORT:3000 delivery-tracker
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: delivery-tracker-db
+          property: connectionString
+    autoDeploy: true
+
+databases:
+  - name: delivery-tracker-db
+    databaseName: delivery_tracker
+    user: delivery_user
+    plan: starter
+    region: oregon
